@@ -75,7 +75,13 @@ public class Simbolo {
         switch (objetivo) {
             case INT -> {
                 if (v instanceof Integer) return v;
-                // No permitimos FLOAT→INT en esta etapa (pérdida de info)
+                if (v instanceof Double d && Math.rint(d) == d) {
+                    return (int) Math.round(d);
+                }
+                if (v instanceof Float f && Math.rint(f) == f) {
+                    return (int) Math.round(f);
+                }
+                // No permitimos otras conversiones implícitas (por ahora)
             }
             case FLOAT -> {
                 if (v instanceof Float) return v;
